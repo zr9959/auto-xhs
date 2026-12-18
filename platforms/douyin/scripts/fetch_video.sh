@@ -1,4 +1,6 @@
 #!/bin/bash
+# ARCHIVED — old direction only (daily hot videos + subtitles). Do not use for new episodes.
+# See the module README "Archived" section. Downloading other people's videos is not part of the current direction.
 # Download one candidate clip from a video platform. Just a thin yt-dlp wrapper, no hidden tricks.
 #
 # Usage:

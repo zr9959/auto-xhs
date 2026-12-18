@@ -7,14 +7,29 @@
 
 ## Hard constraints to clear first
 
-- **Trade-off order: resonance first, assets second, search terms third.** First ask whether the title hits a nerve and has an opposing side; then whether it carries asset signals (numbers, lists, steps, total bills — "things to take away and use later"); only last whether keywords sit near the front. Rather sacrifice number and asset density than sacrifice resonance. Assets that don't fit the title fall back to the cover subtitle and the body's first sentence.
+- **Trade-off order: resonance first, assets second, search terms third.** First ask whether the title hits a nerve and has an opposing side; then whether it carries asset signals (numbers, lists, steps, total bills — "things to take away and use later"); only last whether keywords sit near the front. Rather sacrifice number and asset density than sacrifice resonance. Assets that don't fit the title fall back to the cover subtitle and the body's first sentence. Hooks must not be only emotion-opening — rotate formats, see the "Title format library" section below.
 - **Title length never passes the constitution table's hard cap** (weighted: Chinese characters and full-width punctuation 1, Latin letters, digits, and half-width symbols 0.5, emoji 1). A version over the cap gets cut directly.
-- **Every title version must have a hook**, in any one of five forms: ① questioning tone; ② personification (the product acting like a person); ③ emotion words (heart-piercing, actually-great, falling-out, outrageous, and the like in everyday wording); ④ expectation-breaking conflict (expensive isn't necessarily better, specs down but experience up, and the like); ⑤ strong promise tone (time capped, coverage rate, everything in one go). A manual-style title — just category words plus numbers plus list nouns, no tone — doesn't pass.
+- **Every title version must have a hook**, in any one of five forms: ① questioning tone; ② personification (the product acting like a person); ③ emotion words (heart-piercing, actually-great, falling-out, outrageous, and the like in everyday wording); ④ expectation-breaking conflict (expensive isn't necessarily better, specs down but experience up, and the like); ⑤ strong promise tone (time capped, coverage rate, everything in one go). A manual-style title — just category words plus numbers plus list nouns, no tone — doesn't pass. Mapping note: these five forms are the examples and techniques of the five forms in the writing guide (emotion, number, question, conflict, suspense), not a separate set — questioning tone counts as question, emotion words as emotion, expectation-breaking conflict structure as conflict, personification by sentence shape as emotion or conflict, strong promise tone by sentence shape as number or suspense. Judge by the writing guide's five forms.
 - **Emotion shell + asset core**: the shell (resonance) gets people to tap in; the core (lists, steps, resources) gets people to save. Both is best; resonance with no assets saves poorly; assets with no resonance gets no taps.
 - No absolute words, no trashing competitors (comparisons use only checkable official data), no flame-bait side-taking, zero diversion, no lottery or gift-for-interaction.
 - **Title promises must be kept**: numbers, comparisons, results, and step counts in the title must each be delivered in the body. A hook that can't be kept doesn't get used.
 
 One rough test: **a post carrying something "to use again later" usually saves fine; without it, it's mostly watch-and-go.** When settling the type (save-type or comment-type), answer that question first.
+
+## Title format library
+
+After the emotion-first hard rule was dropped, a title's opening is no longer only emotion. Set the format first, then the emotional tone. The 3 candidate versions must use 3 different formats, and the settled format must differ from the previous episode's.
+
+- **A Emotion first （情绪前置）**: emotion reaction + fact. Example: "心在滴血，这副眼镜顶我半个月工资" (Heart sinking — these glasses cost me half a month's pay).
+- **B Fact first, emotion at the end （事实先行情绪收尾）**: fact or scene + emotion reaction. Example: "你的旧手机正在后台偷跑流量，吓得我连夜关了它" (Your old phone is burning data in the background — scared me into shutting it off overnight).
+- **C Number impact （数字冲击）**: a number or comparison as the main hook; emotion words may be weak or absent. Example: "两款同价耳机，续航差了整整 6 小时" (Two earbuds, same price — battery life differs by a full 6 hours).
+- **D Question, this-or-that （反问二选一）**: a question as the hook. Example: "这 500 块，买新款还是等旧款降价？" (500 to spend — buy the new one, or wait for the old one to drop?).
+- **E Command warning （指令警告）**: don't buy / not yet / check it fast + the consequence. Example: "新系统先别升！升完这 3 个功能全没了" (Don't update to the new system yet! Update and these 3 features are gone).
+- **F Expectation broken （预期违背）**: thought… turned out…. Example: "冲着省电买它，结果续航反而更短了，气笑了" (Bought it to save battery — battery life got shorter instead, I laughed in disbelief).
+- **G Scene stand-in （场景代入）**: you + a situation, no emotion words. Example: "你的邮箱正在给 AI 打工" (Your inbox is working for AI).
+- **H Suspense, half-told （悬念留白）**: only half the fact + a hint of the consequence. Example: "这个设置开着，你的照片全在帮 AI 练模型" (With this setting on, your photos are all training AI models).
+
+Labeling: each candidate version writes its format in parentheses, as 「格式：X」 (X is the format name above, e.g. 「格式：数字冲击」). The settled reason lists its own machine line: 「标题格式：「X」」.
 
 ## 1. Title formula library
 

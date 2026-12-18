@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""Join the brand outro after the main video. Join on separate tracks — never a straight concat.
+"""ARCHIVED — old direction only (daily hot videos + subtitles). Do not use for new episodes.
+See the module README "Archived" section. The brand outro is archived; new episodes join
+opening, main part, and ending with no brand outro.
+
+Join the brand outro after the main video. Join on separate tracks — never a straight concat.
 
 Lesson: joining outro audio with a straight concat demuxer can fail decoding and go silent at the end.
 This script first normalizes the outro to the main video's specs (size, frame rate, sample rate), then joins

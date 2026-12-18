@@ -109,6 +109,87 @@ At topic stage, run section 2's drop list before starting a topic. During sensit
 2. **Handle by level:** S-level items (politics, territory, minors) get deleted directly, no appeal — and check the whole account's history of the same kind, taking it down too. Word-level false hits (absolute words and the like) get fixed, then appealed through the app's "Help & Support → Post Appeal / Violation Appeal", stating only facts and the fix, with official sources attached.
 3. **Recovery period:** for the next one to two weeks, only purely safe topics go out. Never buy any "de-throttling" service — most are scams, and 刷量 (fake engagement) itself breaks the rules. There is no official self-check entry for "throttling" — violation notices and review status are enough to watch.
 
+## 8. Anxiety and emotion words, and hidden throttling
+
+**Bottom line: no evidence shows the platform quietly throttles single words like "insomnia" or "anxiety". The words can be written — all the risk sits in the context.** The platform has never published a sensitive word list; the regulator's cleanup campaigns against "spreading panic and anxiety" target marketing accounts that exaggerate and stir opposition, not personal feeling. Public third-party word-check tools have never named this batch of emotion words either.
+
+**What to actually avoid is the context (hard rules, the six-face scan still applies):**
+
+1. Disease name + cure promise: curing insomnia, curing anxiety, curing depression outright, results in X days — advertising-law medical red lines, never touched without credentials.
+2. An ordinary product claiming sleep-aid / anti-anxiety / anti-depression effects: the one real word-list entry for "insomnia" sits here — a government-hosted short-video banned-word list bars ordinary goods from medical wording like "improves sleep", "sleep aid", "insomnia". When writing about wearables or software that track sleep, keep adding "not a certified medical device, not a substitute for medical diagnosis".
+3. Giving a diagnosis, a treatment plan, or recommending medicine without credentials.
+4. Marketing stories that use anxiety and panic as a knife to push purchases or course sign-ups (that is exactly the profile cleanup campaigns hit).
+5. Shock / scare headlines that the body doesn't deliver — the risk of "scare" words lives here: the emotion a title promises, the body must deliver.
+6. Methods and details of self-harm, especially paired with "depression" — never written.
+
+**Per-word guidance (titles and body follow this):**
+
+- Relatively safe, use freely: can't sleep, afraid to sleep, under a lot of pressure.
+- Usable as feelings: anxiety, insomnia, heart racing, breaking down, emo, scared — the boundary is they only land on the "what happened to me" feeling layer. Insomnia / heart racing never go into product-efficacy or medical-claim sentences; scared never pairs with a headline the body doesn't deliver.
+- Cautious: depression — a clinical diagnosis name, the most sensitive of the ten. As a rule, not in titles. In body text, only to state facts when genuinely involved, never combined with treatment, diagnosis, or self-harm — prefer scene descriptions ("no energy", "uneasy inside", "waking up several times a night") over the diagnosis label.
+- Emotion wording in titles is free — there is no word pool to pick from. Negative emotion words (insomnia / afraid to sleep / breaking down / scared, and the like) stay usable under the guidance above, sparingly and only when the content itself is a risk, a loss, or a trap. A new title landing in any hard-rule context above gets sent back at writing acceptance.
+
+## 9. 2026-11-03 research addendum (web-wide research)
+
+> Intake tiers (set by the research): **A — official / platform rules: follow as written. B — high-risk regulations: follow as written. C — third-party tips: human re-check hints only — never auto-block on them, never cite them as platform rules.** Anything not marked "official" is not official. The platform has still never published a complete official banned-word list — no word list in this section is an official list.
+
+### 9.1 Tier A — new and strengthened (official announcements / platform rules)
+
+1. **Finance, eight categories** (2026-09-15 Community Financial Ecosystem Convention; penalties run from throttling to takedown to banning): principal-and-interest guarantees, "steady profit, no loss", inducement wording like low risk / low barrier / instant payout / high returns; illegal stock tips (stating or hinting at buy/sell prices for named stocks, predicting moves, whipping up follow-along buying, profit-sharing follow-along, earnings screenshots to lure copy-trading); malicious bearishness (distorting macro data and financial policy, one-sided takes, piling up negative news, smearing institutions or listed companies); fake authority endorsements; fabricated investor personas; impersonating / renting / buying financial credentials; illegal cross-border investment marketing and diversion; fabricated insider news, exclusive leaks with no reliable source, and AI-generated fake financial information. Red line 7 already carries the convention's wording — this item writes the eight categories out in full.
+2. **AI labeling** (2026-02-12 platform announcement): not labeling on your own means the platform labels for you **and limits distribution**. This system already ticks the declaration on every post — this item confirms, it adds no new gate. Separately: a label on non-violating content does not itself hurt reach (2026-04-27 rule) — "labeling means throttling" is a rumor, and runs against the official direction.
+3. **AI governance** (2026-04-27 AI governance rules): the platform encourages AI knowledge explainers, visual explainers of complex knowledge, and tutorials with real information gain; it opposes template batch homogeneity, curiosity-bait eye-grabbing, and "digital slop" (logic-muddled, information-empty, highly repetitive content), AI fakery (cloned voices and faces, fake personas for seeding, fabricated experience screenshots, fabricated public-event pictures and video), AI infringement, and tutorials on removing labels or dodging review. **AI hosting** (auto-generate + auto-publish, faking human interaction): occasional cases get warnings / throttling, full-process hosting can mean a ban (2026-07-17, 420,000 accounts actioned). This system's boundary: a semi-automated pipeline with human acceptance (frame-by-frame acceptance, voiceover proofreading) is not full-process hosting and doesn't touch this line — but three or more same-template posts in a row risk a homogeneity call.
+4. **Toxic animation governance** (2026-10-28 report): AI-altered classic animation and child-targeted dark content — over 7,000 posts and 300 accounts actioned per day. Red line 9's "AI-altered history / film and TV / heroes and martyrs" extends to classic animation and children's content.
+5. **Community Convention 2.0** (2026-01-19): against fake personas, fake marketing, and manufacturing opposition; AI-assisted creation should be labeled on your own.
+6. **Transaction diversion rules** (effective 2025-03-12, third-party retelling — check the original text in the app's rule encyclopedia): no diversion to outside sites or private channels — other-platform links, passwords, screenshots, watermarks, QR codes, mini-programs, account information, in posts, comments, and profiles alike. This system's red lines and section 4 diversion already cover the direction; this item strengthens it.
+
+### 9.2 Tier B — new words (high-risk regulations; example words, not an official list)
+
+- **Medical efficacy, new:** anti-inflammatory, acne-clearing, whitening, spot-fading, face-slimming, hair growth, anti-allergy, barrier repair, results in 7 days, never rebounds, fully cured (ordinary cosmetics may not claim special efficacy; Cosmetics Supervision and Administration Regulation, Article 43).
+- **Absolute words, new:** sales champion, first of its kind, absolute, complete, number one / best on the whole internet, world-class, exclusive, one of a kind (Advertising Law, Article 9; this appendix bans the whole class).
+- **Inducement to rush-buy:** flash sale, selling out fast, gone if you miss it, thousands rushing to grab it, congratulations you won, free for everyone, tap to claim, only X left, last X hours.
+- **Inducement to interact:** comment 1 in the comments, begging for likes and saves, buying likes and saves.
+- **Diversion, extended:** add me on chat, chat IDs, phone numbers, profile links, email, bank account / payment details; other shopping and video platforms and their names, "search on [app]", same-name accounts elsewhere; add me, join the group, DM to claim, share resources, free materials, group invites, private-channel conversion talk; pictures watermarked with contact info, comments steering people to type digits, DMs sending contact info.
+- **Banned categories, extended:** violence, gore, revenge, drugs, gambling, overseas gambling, tobacco, banned drugs.
+- **Superstition, new:** wealth-luck words.
+- **Originality / low quality (behavior):** reposting, rewriting others' work, plagiarism, stolen pictures, reposting near-identical content, several accounts sharing one template.
+- **Abnormal account behavior (behavior, not words):** one device, many accounts; frequent account switching; cloud phones / clone apps; buying likes and saves; bulk deleting / hiding; high-frequency bulk posting.
+- **Bypass-chain words (self-check focus):** registration code services, top-up agents, buying agents, bypass tutorials (alongside section 4's tool circumvention and section 3's safety-evasion / system-trick rows).
+
+### 9.3 Tier C — third-party tips (human re-check hints only — never auto-block, never cite as platform rules)
+
+- **"God-tier", "yyds", "buy blind", "absolutely perfect", "out of print"** (dense marketing use) — third-party sources claim new blocks in 2026; unconfirmed by any official source. When this system's title exaggeration words collide with these, a human reads the context first — no automatic send-back.
+- Homophone / pinyin / symbol swaps for a banned word can themselves be recognized — don't write around a word that way (section 4 already bans homophone and split-character dodges).
+- Third-party check tools only act as a first-pass funnel: flagged does not mean the platform will punish, unflagged does not mean the platform will pass.
+
+### 9.4 Explicitly not included (guards against misuse)
+
+- "AI-generated content must be human-edited by at least 30%", "not labeling throttles by 50%", "writing AI-generated in a title throttles it" — no basis in official announcements; third-party / marketing-account claims, not written in as rules.
+- "AI labeling moved from post level to account level" (2026-08-07) — third-party claim only, no original announcement found, not written in.
+- The community rules' original text failed a direct fetch on 2026-11-02; its "proxy software" passage comes only from search results — re-check it in the app's rule encyclopedia before citing. Same for the transaction diversion rules' original text.
+
+### 9.5 Check facts, not just words (overseas AI and approval wording: three elements — when, which platform, whether still pending approval)
+
+- **Apple Intelligence official timetable** (company press release, 2026-10-31): first features open for testing from November 4 with the latest developer beta, then officially reach users in China in December with the new OS release; some experiences connect to a local model partner; other platform support follows after necessary approvals; this update does not include the next-generation voice assistant or other next-generation features announced at the developer conference. Write it as: testing / beta / official release / pending approval kept apart — never write "coming soon" as "already live / already available / already pushed / already fully rolled out". **Re-check the latest status when writing — this is a dated source citation, not a standing rule.**
+- **Overseas AI services:** the risk sits in unsupported claims like "already approved / already admitted / already compliant / officially usable at home" (factually wrong + false professional-domain information + inducing use of an unapproved service). Safe writing: state the subject and the scope clearly, with an official source.
+- **OpenAI support scope:** OpenAI's help center says accessing or providing its chat and API services from unsupported countries or regions can mean a ban or suspension; mainland China sits outside its supported scope. The product names themselves are not confirmed platform-banned words; the high-risk combination is: domestic-availability claims + bypass tutorials + off-site transaction diversion + unlabeled bulk AI content + teaching label removal.
+- **Google:** no official evidence found of a ban on the word "Google" itself; the risk sits in context combinations (proxy / bypass tutorials + off-site diversion, writing "available overseas" as "available at home").
+
+### 9.6 Activity submissions: default actions and the "status abnormal" checklist
+
+- **Backend normal does not mean the activity counts:** post management showing "published normally, playable, no violation mark" only proves it wasn't deleted or taken down — not that it entered recommendations, was indexed, or was counted as valid by the activity system. Limited distribution / not indexed can be a silent action with no notice.
+- **Default actions for activity submissions:** submit with the required topics attached and the entry ticked at publish time; don't add topics later by editing; avoid frequent edits or delete-and-repost before the statistics snapshot; after publishing, self-test discoverability from another person's view (logged out / another account) by searching the full title and the topic page, and keep screenshots of publish time and topic page state.
+- **Checklist** (in priority order, comparing a valid post against the abnormal one item by item): 1. AI declaration ticked (missing it + system-detected AI content = limited distribution, per the 2026-02-12 announcement). 2. Homogeneity / templating (same template, same structure, same animation style, same voiceover phrasing — is the information gain lower?). 3. Fact wording (approval / launch / availability, absolute words — check title, body, subtitles, cover, and voiceover word by word). 4. Diversion and off-site information (chat IDs / QR codes / other platform names / links / passwords / mini-programs / "search on [app]" / repository screenshots / download prompts, including comments and pinned comments). 5. Topics and publish time (attached at publish time or added later; whether the real publish time falls inside the activity window; scheduled posts only clear review at their time and may still be unindexed at the snapshot). 6. Visibility and indexing (searchable from another person's view; whether the promotion entry says it doesn't qualify; whether recommendation traffic is near zero). 7. Statistics delay (activity statistics page caching / delay; whether it recovers on its own after 24 hours). 8. Account and history (other violation records in the last 30 days; whether activity sign-up pre-checks apply — unconfirmed). 9. Appeals and evidence (in-app post appeal; ask the activity operator for the written "valid post" wording).
+
+### 9.7 What this research corrected
+
+- **View / interaction / completion-rate thresholds:** this research found no official thresholds. "Low views might mean not counted" was only a guess before, with no rule behind it — now an unconfirmed guess, not a conclusion.
+- **Scheduled publishing / draft restore / adding topics by editing later:** no official rule found saying these disqualify an activity entry; but the operating consequences are worth checking item by item (a scheduled time landing outside the window, a canceled schedule that never really published, a restored draft that lost its topics or declaration).
+- "Labeling itself throttles" runs against the official direction: the penalty is for not labeling (2026-02-12); a label on non-violating content does not itself hurt reach (2026-04-27).
+
+## 10. Monthly maintenance record
+
+Keep one dated line per monthly maintenance round: date, which announcements or rules were re-read, and what changed — or "no update" when nothing changed. Record the maintenance itself, not a copy of the announcements.
+
 ## Main sources (for finding the original text at re-read time)
 
 - Regulations on the Governance of the Online Information Content Ecosystem: the list of illegal and harmful information, the platform review's higher-level basis.

@@ -21,11 +21,17 @@ automation:
   mode: semi
 
 # ---------- 时间 ----------
+# 时间都是推荐默认，按自己排期改。
 schedule:
-  open_time: "06:00"              # 几点开工
-  publish_deadline: "08:00"       # 最晚几点前发出去
-  watchdog_early_time: "06:20"    # 早看门狗：查有没有真的开工
+  open_time: "01:00"              # 几点开工
+  afternoon_open_time: "14:30"    # 下午场几点开工，一日两篇
+  posts_per_day: 2                # 一天几篇
+  publish_deadline: "08:00"       # 早场最晚几点前发出去
+  afternoon_publish_deadline: "18:00"  # 下午场最晚几点前发出去
+  watchdog_times: ["05:20", "06:45", "08:12", "12:10", "16:00", "17:30", "18:12", "22:10"]  # 看门狗时刻
+  watchdog_early_time: "05:20"    # 早看门狗：查有没有真的开工
   watchdog_late_time: "08:12"     # 晚看门狗：查有没有发出去
+  stop_lines: ["12:00", "22:00"]  # 停发线：未发布且超过 75 分钟无新打点即停发、存待发包并汇报
   review_weekday: "周日"          # 每周哪天复盘
   review_time: "20:18"            # 复盘几点
   stamp_first_minutes: 5          # 开工后几分钟内要写第一行运行记录
@@ -75,20 +81,23 @@ content:
   title_max_chars: 20             # 标题最多几个字
   title_keyword_first_chars: 10   # 最要紧的搜索词放在前几个字里
   title_anchor: true              # 写稿第 0 步先定标题锚点，3 版是同一锚点的三种不同角度
-  title_emotion: true             # 标题情绪系统：承载字、关联、前置、不重样四条机读规矩
+  title_emotion: true             # 标题情绪系统：不设词池、自由发挥、正面为主；承载字、关联、位置自由、累计不重样
   body_max_chars: 1000            # 正文最多几个字
   body_target_chars: 500          # 正文日常精简目标：细节交给视频，正文一屏装得下就行
-  topics_min: 5                   # 话题最少几个
-  topics_max: 8                   # 话题最多几个
+  topics_min: 3                   # 话题最少几个（1 个泛词 + 2–3 个精准词 + 1 个活动/栏目词）
+  topics_max: 5                   # 话题最多几个
 
 # ---------- 视频和声音 ----------
 video:
-  script_chars_min: 480           # 口播稿最少几个字
-  script_chars_max: 650           # 口播稿最多几个字
-  duration_min_seconds: 80        # 成片最短几秒（倍速后）
-  duration_max_seconds: 110       # 成片最长几秒（倍速后）
-  speed: 1.5                      # 倍速，填 1 就是不加速
-  ending_line: "记得点赞、关注哦"  # 结尾固定句，可改成你自己的
+  # 口播字数不再设上下限。口播目标 130-150 秒，约 750 字（按约 5.0 字/秒估算，以实测为准）；常速低于 100 秒的稿打回补信息点。
+  voiceover_target_seconds: "130-150"  # 口播目标时长（秒）
+  voiceover_target_words: 750     # 口播约多少字（估算，实测为准）
+  voiceover_words_per_second: 5.0 # 估算语速（字/秒），实测为准
+  voiceover_min_seconds: 100      # 常速低于这个秒数，稿打回补信息点
+  duration_min_seconds: 60        # 成片最短几秒（常速）
+  duration_max_seconds: 156       # 成片最长几秒（常速）；超了要砍到上限内，砍废话不砍答案与步骤
+  # 旁白自然语速，不调速。
+  # 口播稿不再设固定结尾句。品牌片尾已带点赞关注诉求，正文结尾不再另做求赞卡片或口播句。
   # 画面方向：portrait 是竖版，也是默认（小红书、抖音都主推竖版 9:16，手机上全屏）。
   # 想做横版，改成 landscape，同时把下面 width、height 改成 1920、1080，
   # 这两个地方要一起改，只改一处，验收会提醒你对不上。
@@ -97,19 +106,22 @@ video:
   height: 1920                    # 竖版高 1920；横版改 1080
   codec: h264
   crf: 13                         # 画质：CRF 定画质，12–14 之间选，越小越清、文件越大
-  max_size_mb: 100                # 成品大小上限（MB），超了拼片自动升 CRF 重拼
-  min_bitrate_kbps: 2000          # 视频流码率低于这个 kb/s，验收只提醒不判错（兜底提醒，CRF 下低码率不一定糊）
+  # 预估超 95MB 时先在 12–14 内上调 1 档并用 VBV 收紧多压一轮（maxrate 4200k / bufsize 2100k）；仍超 100MB 报总管裁决，绝不为体积删内容、删段落。
+  vbv_maxrate_kbps: 4200          # VBV 收紧档：最大码率
+  vbv_bufsize_kbps: 2100          # VBV 收紧档：缓冲大小
+  max_size_mb: 100                # 成品大小上限（MB）
+  min_bitrate_kbps: 700           # 视频流码率低于这个 kb/s，验收只提醒不判错（兜底提醒，CRF 下低码率不一定糊）
   blank_min_seconds: 2            # 画面连续近乎空白达到几秒，验收只提醒不判错
   freeze_warn_seconds: 1          # 画面静止（内容还在、就是不动）连续几秒，验收只提醒不判错
-  title_card: true                # 片头之后、正文之前放一个大字标题画面
+  title_card: true                # 正文之前放一个大字标题画面
   cover_width: 1080               # 封面单独做，3:4
   cover_height: 1440
   cover_lines: "3-5"              # 封面大字几行
   cover_ai_source: true           # 封面主视觉 AI 生成时，源图留素材夹、验收单单列机读行
   issue_on_cover: true            # 封面带不带「第 X 期」
   opening_seconds: 3              # 前几秒必须给出结论或冲突
-  info_point_every_seconds: "10-15"  # 每隔几秒一个信息点
-  info_points_min: 5              # 全片至少几个信息点
+  info_point_every_seconds: "10-15"  # 旧口径已废止（钩子密度见 02 写稿手册与 hook_check.py），这两键只留作兼容
+  info_points_min: 5              # 同上
   ending_question_seconds: 5      # 结尾几秒抛一个二选一问题
   motion_events_per_segment: 4    # 每段至少几个动效
   motion_events_per_10s: 2        # 平均每 10 秒至少几个动效
@@ -122,8 +134,9 @@ video:
   content_min_span_pct: 55        # 每段主体内容至少占主内容区高度的百分之几
   content_max_blank_pct: 25       # 主内容区下部最多空百分之几
   product_shots_min_segments: 2   # 讲到具体产品，产品图至少出现几段
-  render_fps: 30                  # 逐帧截图每秒几帧
-  render_budget_minutes: 30       # 全片渲染大约要几分钟，心里有数就行
+  clip_max_seconds: 30            # 单段生成上限几秒；每段显式写明目标时长，不写默认可能更短
+  render_fps: 30                  # legacy 逐帧管线每秒几帧（主方法已是模型直出）
+  render_budget_minutes: 30       # legacy 全片渲染大约要几分钟，心里有数就行
 
 audio:
   silence_threshold_db: -45       # 静音检测：低于这个响度算静音
@@ -136,7 +149,7 @@ audio:
 brand:
   # 有品牌片头片尾就填路径，没有就留空。拼之前会先归一化到与正片同规格；
   # 方向必须跟正片一致：竖正片配竖片头，横正片配横片头，不许混。
-  intro_file: ""                  # 片头短片路径（如 data/brand/intro.mp4）
+  intro_file: ""                  # 片头短片路径（如 data/brand/intro.mp4）——只拼片尾、不拼片头，片头文件留存备用
   outro_file: ""                  # 片尾短片路径
 
 # ---------- 配音 ----------
@@ -153,6 +166,10 @@ tts:
   # 你定的那个引擎合成出来的旁白大约是多少 kb/s，验收拿它对指纹。
   # 不填（0）就只记录数值、不报警。
   expected_bitrate_kbps: 0
+  # 已退役配音引擎的指纹：从这个日期起，mp3 码率落进下面频段的旁白判 FAIL。
+  # 这里只写码率频段和日期，不写任何音色名。
+  retired_voice_from: "2026-10-31"
+  retired_mp3_bands: "40-56,56-72"
 
 # ---------- 发布之后 ----------
 followup:

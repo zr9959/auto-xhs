@@ -33,7 +33,7 @@ Read this week's ledger and owner feedback, and look at: which categories did we
 
 Some data only comes out the day after publishing: impressions, cover click-through rate, follower growth, average watch time, and the like. At review time, check each of this week's posts for these numbers one by one, writing the numbers or "仍未出" (still not out) into that week's review entry.
 
-- Published less than a day ago, with a field showing "-": mark it "待回填" (waiting for backfill). Next week's review fills in last week's waiting items first, then draws this week's conclusions.
+- Published less than a day ago, with a field showing "-": mark it "待回填" (waiting for backfill). The next day's 10:05 data task takes yesterday's backfill list as its first item — fill in yesterday's "not yet out" fields first, then draw today's conclusions. The weekly review still checks that the week's backfill is complete; it no longer carries the first-check duty.
 - A field showing "-" is normal, not a problem, and not throttling. Same-day visible data (views, likes, saves, and the like) shows the same day; missing pieces get checked the next day — never invent numbers.
 - When two data pages disagree on counting, note which page's numbers you adopted. Never average them yourself, never invent.
 
@@ -49,6 +49,10 @@ At the first weekly review of each month, do this: re-read the platform's rule a
 
 ## Consistency patrol (done in passing at each review)
 
-Search the constitution page, the guides, and the task briefs in full for key numbers and paths, checking item by item that each has only one version: start and publish times, the two watchdog times, sourcing time limits, voiceover word count, finished length, speed, subtitle band position, review time — each of these may have only one statement.
+Search the constitution page, the guides, and the task briefs in full for key numbers and paths, checking item by item that each has only one version: start and publish times, the two watchdog times, sourcing time limits, voiceover word count, finished length, speed, subtitle band position, review time — each of these may have only one statement. Add one more check — table vs. reality: do the facts the table and guides state (voiceover pipeline, current task names, file paths, outside service availability) match what actually happened this week?
 
 When another file cites an old number or old path, only report the difference and the evidence — never silently mix them. Once the constitution page is confirmed as the authority, fix them all up in one pass.
+
+## Voice engine availability check
+
+If the voice engine is time-limited free or quota-based, a probe failure that day counts as an expiry signal — report it at once with the four elements. Don't wait for the next day's review.

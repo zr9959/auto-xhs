@@ -13,7 +13,7 @@ First, three things to get straight:
 
 ## What this system does
 
-Every day it makes one short video post for the Xiaohongshu account {{account_name}} (account ID {{account_id}}, your own account) — from topic, script, and video all the way to publishing and follow-up — and reports the result to wherever you point it.
+Every day it makes two short video posts for the Xiaohongshu account {{account_name}} (account ID {{account_id}}, your own account) — from topic, script, and video all the way to publishing and follow-up — and reports the result to wherever you point it.
 
 - Only free tools and free interfaces, no paid services.
 - You pick the automation level in `config.yaml` under `automation.mode`: `full` posts automatically, `semi` prepares a ready-to-post pack and you press publish, `manual` only goes as far as the script. Whichever level you pick, the hard gates below still apply in full — gates don't loosen because you're in a hurry.
@@ -39,16 +39,21 @@ Every day it makes one short video post for the Xiaohongshu account {{account_na
 
 ## Numbers table (the only authority — change a number here and in config, nowhere else)
 
+Note on machine-readable lines: the field names in `post.md` — 「期号」「情绪承载字」「标题主体」「标题格式」「生活翻译」「## 钩子清单」「演绎风格」 — stay in Chinese in both language versions. Copy them exactly as written; do not translate them into English.
+
 The recommended defaults are the current setup. When you change one, change this table and the matching key in `config.yaml` together, and keep the two in sync.
 
 ### Time and scheduling
 
+Times are recommended defaults. Change them to your own schedule.
+
 | Parameter | Recommended default | Config key |
 |---|---|---|
-| Start time | 06:00 | `schedule.open_time` |
-| Publish deadline | Before 08:00 | `schedule.publish_deadline` |
-| Early watchdog | 06:20, checks the start stamp | `schedule.watchdog_early_time` |
-| Late watchdog | 08:12, checks the publish | `schedule.watchdog_late_time` |
+| Start time | 01:00 (afternoon session 14:30), two posts a day, due 08:00 and 18:00 | `schedule.open_time` / `schedule.afternoon_open_time` |
+| Publish deadline | Before 08:00 (morning) and before 18:00 (afternoon) | `schedule.publish_deadline` / `schedule.afternoon_publish_deadline` |
+| Early watchdog | 05:20, checks the start stamp | `schedule.watchdog_early_time` |
+| Late watchdog | 08:12, checks the publish (full list: 05:20, 06:45, 08:12, 12:10, 16:00, 17:30, 18:12, 22:10) | `schedule.watchdog_late_time` |
+| Stop lines | 12:00 and 22:00 — still unpublished and stale over 75 minutes with no new stamp means stop, save a ready-to-post pack, and report | `schedule.stop_lines` |
 | Weekly review | One day each week | `schedule.review_weekday` (fill in "周日", Sunday) |
 | Weekly review time | About 20:18 | `schedule.review_time` |
 | First stamp limit | Within 5 minutes of starting | `schedule.stamp_first_minutes` |
@@ -86,27 +91,31 @@ The recommended defaults are the current setup. When you change one, change this
 | Title trade-off order | Resonance or conflict hook first, asset signals (numbers, lists, things to take away) second, search term position third; when something must go, cut the asset, never the resonance | — |
 | Core search term position | In the first 10 characters | `content.title_keyword_first_chars` |
 | Body cap | 1000 characters; everyday slim target about 500 — details go to the video, the body only carries the hook, the conclusion, the takeaway list points, and a this-or-that question, fitting on one screen | `content.body_max_chars` / `content.body_target_chars` |
-| Topic tag count | 5–8 (big terms + niche terms + long-tail terms) | `content.topics_min` / `content.topics_max` |
+| Topic tag count | 3–5 (1 broad term + 2–3 precise terms + 1 activity or column term) | `content.topics_min` / `content.topics_max` |
 | Title anchor | Step 0 of writing: settle the anchor first (the single most striking concrete point, keyword 4+ characters, appearing word for word in the final title); the 3 versions are three different angles on the same anchor; order rule: anchor → angle → emotional tone | `content.title_anchor` |
-| Title emotion | Emotion must be exaggerated (exaggerate feelings only, never facts); the settled-title reasons list two machine-readable lines, "emotion-carrying words" and "emotion link"; the carrying phrase starts no later than weighted character 10 and stays within the first half of the title; neighboring episodes must not share an emotion family | `content.title_emotion` |
+| Title emotion | No emotion word pool — wording is free, written fresh from this episode's sharpest fact, never picked from a fixed list. Positive first (surprise, delight, relief, a bargain found — examples only, not a list); negative sparingly, only when the content itself is a risk, a loss, or a trap. Two opposite feelings can share one title when the body backs both with facts. Exaggerate feelings only, never facts. The settled-title reasons list machine-readable lines — "情绪承载字" (emotion-carrying words), "情绪关联" (emotion link), "标题主体" (title subject), "标题格式" (title format), "生活翻译" (life translation). The carrying phrase can sit anywhere in the title — front, middle, or end. The 3 candidate titles must use 3 different formats, and the settled format must differ from the last episode's. The settled title must name the core subject. Its hook must come from a life contrast. The same carrying phrase must not repeat within 2 weeks. A title holding a negative emotion word only warns in `validate.py`, never fails | `content.title_emotion` |
+| Title subject | The settled title must name this episode's core subject — the product or topic it is about. A title with only a price or a number and no subject fails. Machine-readable line in post.md: "标题主体：「…」" (at least 2 characters, appearing word for word in the settled title) | — |
+| Title format | 3 candidate titles in 3 different formats; the settled format differs from the last episode's. Machine-readable line in post.md: "标题格式：「X」" | — |
+| Life translation | The settled title's hook must come from a life contrast — a scene, a cost, or a gap an ordinary person can picture. A product name plus a feature line is not enough. Machine-readable line in post.md: "生活翻译：「…」" | — |
 
 ### Video and audio
 
 | Parameter | Recommended default | Config key |
 |---|---|---|
-| Script word count | 480–650 characters | `video.script_chars_min` / `video.script_chars_max` |
-| Finished video length | 80–110 seconds (after speed-up) | `video.duration_min_seconds` / `video.duration_max_seconds` |
-| Speed | 1.5x | `video.speed` |
-| Fixed closing line | "记得点赞、关注哦" (Remember to like and follow) — change it to your own | `video.ending_line` |
+| Voiceover length | No fixed word-count cap. Aim for 130–150 seconds of voiceover, about 750 words (about 5.0 words per second, measured time wins). Under 100 seconds at normal speed means send it back to add information | `video.voiceover_target_seconds` / `video.voiceover_target_words` |
+| Finished video length | 60–156 seconds at normal speed, target 130–156 seconds. Over 156 seconds means cut it down — cut filler, repeats, and background, never the answers or the steps | `video.duration_min_seconds` / `video.duration_max_seconds` |
+| Speed | Voiceover at natural speed. Do not speed it up | — |
+| Fixed closing line | No fixed closing line in the script. The brand outro already asks viewers to like and follow — do not ask twice | — |
 | Frame size | Portrait 1080×1920 (9:16) by default, landscape 1920×1080 (16:9) optional | `video.orientation` / `video.width` / `video.height` |
 | Cover size | Made separately, 1080×1440 (3:4) | `video.cover_width` / `video.cover_height` |
 | Cover headline lines | 3–5 lines | `video.cover_lines` |
 | Issue number | The cover carries "第 X 期" (Episode X), X being the cumulative publish number in the ledger; from which date it becomes mandatory goes in `publish.issue_required_from` — leave it blank and it only warns, never fails | `video.issue_on_cover` / `publish.issue_required_from` |
-| Intro and outro | Optional: one short brand intro and outro clip each, joined before and after the main video. Normalize them to the main video's specs first; direction must match the main video — never a vertical main video with a horizontal intro. When the outro already carries a like-and-follow ask, the main video's ending drops its own ask line or card — don't repeat it on both sides | `brand.intro_file` / `brand.outro_file` |
+| Intro and outro | Join the outro only. No intro clip — keep the intro file as a spare, do not join it in. Normalize the outro to the main video's specs first; direction must match the main video | `brand.intro_file` / `brand.outro_file` |
 | Opening | First 3 seconds give the conclusion or the conflict, no intro clip | `video.opening_seconds` |
-| Opening title card | After the intro clip, before the first main segment, there must be a bold title card: big title plus this episode's key visual, so viewers know at once what the video is about; a small corner label alone doesn't count | `video.title_card` |
-| Info point rhythm | One every 10–15 seconds, at least 5 in the whole video | `video.info_point_every_seconds` / `video.info_points_min` |
-| Turn | One turn in the middle; a this-or-that question in the last 5 seconds | `video.ending_question_seconds` |
+| Opening title card | Before the first main segment, there must be a bold title card: big title plus this episode's key visual, so viewers know at once what the video is about; a small corner label alone doesn't count | `video.title_card` |
+| Hook density | At least 1 hook inside the first 10 seconds; at least 1 hook every 25 seconds across the whole video; at least 1 punch point every 40 seconds (punch points needed: at least the video length divided by 40). End-of-segment suspense and closing questions do not count as punch points. Density must never push information out: the subject stays in, every hook's question gets answered, segments join by cause and effect | — |
+| Rhythm and information | One or two core points per episode; each point answers scene, concrete steps/numbers/entry points, why it works, and traps to avoid. Open by naming the brand, the product or thing, and what it is. The ending is fixed: a saveable list, one line that can be quoted, and one question that can be checked | — |
+| Turn | One turn in the middle; the ending is a saveable list, one quotable line, and one checkable question | `video.ending_question_seconds` |
 | Motion events | At least 4 per segment; at least 2 per 10 seconds on average across the video | `video.motion_events_per_segment` / `video.motion_events_per_10s` |
 | Pause at motion landing | At least 0.3 seconds after a key conclusion lands | `video.motion_pause_seconds` |
 | Subtitle position | Bottom-anchored: the bottom edge fixed at 80% of frame height (y=1536 at 1080×1920); when the line count changes, the block only grows upward, the bottom edge never moves; acceptance measures the bottom edge, pass band ±10px (1526–1546). These numbers are measured reference values for Xiaohongshu vertical — re-measure per the motion library's method before using them on another platform | `video.subtitle_bottom_pct` / `video.subtitle_tolerance_px` |
@@ -118,15 +127,15 @@ The recommended defaults are the current setup. When you change one, change this
 | Silence fails | Any silence over 2 seconds outside intro/outro sends it back | `audio.silence_max_gap_seconds` |
 | Per-segment audio-video alignment | Each segment's picture and voiceover within 0.5 seconds of each other | `audio.segment_align_max_error_seconds` |
 | Single-segment silence flag | A silence of 1+ seconds inside one segment means shelve that segment first | `audio.segment_silence_flag_seconds` |
-| Product shot segments | For a specific product, product pictures appear in at least 2 main segments; for software, every major piece of software needs its real interface, at least 2 segments total | `video.product_shots_min_segments` |
-| Rendering | Web-page video: HTML/CSS layout + GSAP motion, frame-by-frame screenshots on this machine, then joined; 30fps, about 30 minutes for a full video | `video.render_fps` / `video.render_budget_minutes` |
+| Product visual segments | Product visuals appear in at least 2 segments. An official picture on screen counts, and a paper-craft version of the product counts too. When the count falls short, paper-craft versions carry the missing segments | `video.product_shots_min_segments` |
+| Rendering | Model-direct clips: one prompt per segment, generated in batches of at most 6 good clips. One generated segment runs at most 30 seconds — state the target length in every generation request, because the default can come out shorter. Cut segments at content turns, at most 30 seconds each; anything longer joins from the last frame. The old web-page frame-capture pipeline stays only as a legacy fallback | `video.clip_max_seconds` |
 | Encoding | H.264 High, yuv420p, video_track_timescale 600, AAC 48kHz, use_editlist 0, faststart | `video.codec` and others — details in the video guide |
-| Picture quality | CRF sets quality (not bitrate): default 13, pick within 12–14, lower means clearer and bigger. Finished size cap 100MB — over that, the join script raises CRF and re-joins until it fits. `pipeline/assemble.sh` `--crf` and `--max-size-mb` defaults match this | `video.crf` / `video.max_size_mb` |
-| Minimum bitrate | Video stream under 2000 kb/s (2 Mb/s) only earns a warning from `validate.py`, never a fail. This is a backstop reminder: in CRF mode bitrate follows picture complexity, so a simple picture at low bitrate is still sharp — judge sharpness from pulled frames in the end | `video.min_bitrate_kbps` |
+| Picture quality | CRF 12–14, preset slow. If the file looks to pass 95MB, raise CRF by 1 step inside 12–14 and press one more round with VBV tightened (maxrate 4200k, bufsize 2100k). Still over 100MB means report it for a decision — never cut content or whole segments to fit the size | `video.crf` / `video.max_size_mb` |
+| Minimum bitrate | Video stream under 700 kb/s only earns a warning from `validate.py`, never a fail. This is a backstop reminder: in CRF mode bitrate follows picture complexity, so a simple picture at low bitrate is still sharp — judge sharpness from pulled frames in the end | `video.min_bitrate_kbps` |
 | Blank frames | Picture nearly empty (near-solid color, at most a line or two of text) for 2 seconds straight — `validate.py` only warns, never fails | `video.blank_min_seconds` |
 | Frozen picture | Picture still (content present, just not moving) for 1+ seconds straight — `validate.py` only warns, never fails. Not the same as blank frames: freezing mostly means the animation finished or a transition stuck | `video.freeze_warn_seconds` |
 | Cover main visual | AI-generated from the title + content; the big title text and issue-number corner label are composited deterministically — the model must never render the Chinese title directly; the AI source picture stays in the material folder, and the acceptance checklist carries its own machine-readable line; a failed generation may only be retried with a new prompt or a new model — never downgraded to a screenshot or video frame | `video.cover_ai_source` |
-| Visual style (optional) | The layered paper-craft style lives in the appendix `core/paper-style.md`; read it before starting when you use it, and check against it item by item at acceptance | — |
+| Visual style (optional) | Mixed form: main 2.5D layered paper-craft, about 60%; support precise motion graphics and science-calculation animation, about 25%; feature 3D teardown and tiny worlds, about 15%. The layered paper-craft style lives in the appendix `core/paper-style.md`; read it before starting when you use it, and check against it item by item at acceptance | — |
 | Finished size | The 100MB finished-size cap is enforced by the join script; the acceptance script separately checks size once more, and only warns when over | `video.max_size_mb` |
 | Voiceover | Pick the voice in config — the repo never hard-codes any voice name. Before starting, run the voiceover smoke test (`pipeline/tts/tts-smoke.sh`): the main engine test-synthesizes one line, and only if it works do you use it; if it fails, it switches to the backup engine automatically. At acceptance, check the voiceover bitrate against the expected value — a mismatch mostly means the engine got swapped | `tts.provider` / `tts.voice` / `tts.expected_bitrate_kbps` |
 
@@ -143,6 +152,20 @@ Portrait is the default direction, and that's enough. Only pick landscape for co
 | Interaction state file | Handled comments and DMs go here, for dedup | `paths.interaction_file` |
 | Data directory | Each day's material folder goes under here | `paths.data_dir` |
 
+## Machine blind spots (13 items — check by eye, never by a validate PASS)
+
+These 14 kinds sit outside the machine checks — check each one by eye and note the frame or time: subtitle burn-in position, per-segment audio-video sync, cover corner label and art style, motion density, category rotation, brand outro, the five human gates (all tags blue, AI declaration, absolute words, diversion, flame/finance), each voice line at most 10 seconds, product pictures or real interfaces in at least 2 segments, layout zone numbers, a hook in the title's first 10 characters, first-segment local bitrate, any silence of 1 second or more inside one segment, the audio track's content matching the final voiceover script.
+
+## Manager duties
+
+- **Title evidence, checked version by version.** When accepting a writing task, check the title evidence in `post.md` version by version: the 3 candidates must each carry a formula number, a weighted character count, and a hook type; the settled-title reason must lead with the resonance point, then asset signals, and state its body type (save-type or comment-type). Any missing piece means send it back.
+- **Long stages get a stamp rule in the dispatch.** For a long stage (rendering, joining, browser publishing, or anything over 30 minutes), the dispatch must state plainly: add a stamp every 30 minutes, with proof the process is alive and the output files are growing.
+- **Conditional acceptance needs a decision every time.** When a piece drifts from the rules, it can only be accepted case by case: the manager decides each time and leaves a note per item. Never treat one approval as a standing pass.
+
+## Approval reminders
+
+When an approval sits pending for 30 minutes, or when the target publish time is under 30 minutes away, send one reminder stating the approval number. Never approve it yourself automatically.
+
 ## Hard gate list (no temporary excuse gets around these)
 
 1. **Sensitive content is a straight veto.** Check the topic against the sensitive appendix's drop list first — one hit drops it, no discussion about whether a different angle could work. Before publishing, sweep six faces one by one: title, body, voiceover script, subtitles, cover text and picture, topic tags and first comment. On a hit, rewrite the whole sentence's meaning — no homophones or split characters to dodge it. Details in guides 01 and 04 and the sensitive appendix.
@@ -150,7 +173,7 @@ Portrait is the default direction, and that's enough. Only pick landscape for co
 3. **All topic tags blue before posting.** Check one by one before publishing: every tag blue, count matching. Anything less, and publishing is off. A tag that won't turn blue means stop and save a ready-to-post pack — no deleting tags, no posting with a gap. Details in guide 04.
 4. **Entry rule.** To do anything on the creator platform, open the Xiaohongshu main site first, widen the window, confirm logged-in status on the main site, then enter through the site's own entry point. Never type the creator platform's domain straight into the address bar, and never take its login popup as a conclusion. Only when the main site, in a wide window, also confirms you're logged out may you say the owner needs to scan a code in person. Details in guide 04.
 5. **Pre-publish compliance self-check.** Eight items, one by one: AI declaration, absolute-word sweep across six faces, zero diversion, no source labels, no wholesale copying, no flame wars and no cracking content, no financial advice, sensitive six-face self-check. Write each result into the acceptance checklist — never a single line saying "self-checked". Details in guide 04.
-6. **Acceptance needs evidence.** Saying "fixed" or "passed" must come with evidence: old and new frames or files, the re-check time, the measured numbers. A measured number must carry the raw value, the moment it was measured, and the method — a bare conclusion can't be re-checked later, right or wrong. A finished-video acceptance checklist with any of its six items missing doesn't count as passed. After any rework or re-render, the old acceptance is void — re-run the key checks on the new file. Run `validate.py` once at the end of video work as the machine acceptance. Details in guide 03.
+6. **Acceptance needs evidence.** Saying "fixed" or "passed" must come with evidence: old and new frames or files, the re-check time, the measured numbers. A measured number must carry the raw value, the moment it was measured, and the method — a bare conclusion can't be re-checked later, right or wrong. A finished-video acceptance checklist with any of its eight items missing doesn't count as passed. After any rework or re-render, the old acceptance is void — re-run the key checks on the new file. Run `validate.py` once at the end of video work as the machine acceptance. Details in guide 03.
 7. **Problems get the four elements.** When something goes wrong, reports and logs must carry all four: which step and which exact object; the page's or tool's own words, or the screenshot path; what you tried, how many times each, and what each attempt gave; how it was handled in the end and what it means for the finished piece. Never close with just "broken" or "failed". Report levels are in guide 05.
 
 ## How the manager and sub-agents split the work
@@ -179,7 +202,7 @@ On a platform with no sub-agents, a single agent does the same steps in the same
 - `sensitive-words.template.md`: the sensitive content appendix, with the drop list, sensitive word categories, and the six-face self-check. Before using it, copy it as `sensitive-words.md` and add or remove entries for your own categories. Must read before settling a topic, must read for the pre-publish self-check, and re-read and maintain at the first weekly review of each month.
 - `paper-style.md`: the layered paper-craft visual style appendix — color board, fixed prompt prefix, at least 4 layers per scene, parallax between layers, elements moving independently, no pure push-pull inside any 5-second window, physics rules, paper-craft landing language. When making videos in this style, read it before starting and check against it item by item at acceptance. Its color board and prompts are general defaults — change them for a different category.
 - `lessons.template.md`: the empty template and writing rules for the lessons log. Before using it, copy it as `lessons.md` and append review conclusions by date. Must read at weekly reviews; when topics or video work hit something that looks like an old problem, flip through it. When an entry becomes a fixed rule, promote it into the constitution page or the matching guide, and mark on the original entry where it went.
-- `validate.py`: the finished-video machine acceptance script — reads only, never edits files. Usage: `python3 core/validate.py <day's material folder path>`. Run once at the end of video work and once at manager acceptance, and paste the output into the evidence list. Thresholds come from the repo root's `config.yaml`; without one, the script's recommended defaults apply, and the output says so.
+- `validate.py`: the finished-video machine acceptance script — 32 checks — reads only, never edits files. Usage: `python3 core/validate.py <day's material folder path>`. Run once at the end of video work and once at manager acceptance, and paste the output into the evidence list. Thresholds come from the repo root's `config.yaml`; without one, the script's recommended defaults apply, and the output says so.
 
 ## How to change a rule
 

@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Subtitle sensitivity scan: the "scan" step of the bilingual Chinese-English scan.
+"""ARCHIVED — old direction only (daily hot videos + subtitles). Do not use for new episodes.
+See the module README "Archived" section. The old four gates are archived with it.
+
+Subtitle sensitivity scan: the "scan" step of the bilingual Chinese-English scan.
 
 Usage:
     python3 scan_subtitles.py --srt subtitles.srt --wordlist wordlist.txt

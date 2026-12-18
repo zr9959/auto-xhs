@@ -1,90 +1,149 @@
 [中文](README.zh-CN.md) | English
 
-# Douyin / TikTok module: trending videos + subtitles
+# Douyin module: original history stories
 
-Every day, find the hottest videos on video platforms, download them, add subtitles, and post them to Douyin or TikTok. The format is the original plus subtitles: keep the original picture and sound, don't re-cut it into a commentary video.
+> New here? Start with Steps 1–5 in the root [SETUP.md](../../SETUP.md) first — pick your language, this platform, and your automation level, log in yourself, and answer the setup questions. Then come back here and continue with this module.
 
-## Douyin or TikTok — pick one first
+This module makes original history stories: in dynasty order, one person per episode. No downloads. No reposts of other people's videos. No shared topics or pipeline with other platforms.
 
-Douyin is the Chinese name; TikTok is the international one. Same pipeline, two outlets — pick before you start, because the outlet decides three things:
+## Archived: the old direction
 
-- **Audience and subtitle language**: Douyin = viewers in China, Chinese subtitles. TikTok = international viewers, subtitles in the audience's language (English by default).
-- **Where it gets published**: Douyin goes through the Douyin creator center in the browser; TikTok goes through TikTok's creator center / upload page.
-- **Where it gets downloaded from**: the download step just takes a video URL — pass a Douyin URL for Douyin, a TikTok URL for TikTok.
+The old direction (daily hot videos plus subtitles: find the hottest video, download it, add Chinese subtitles, post it; this covers the download routes, the old voiceover and specs, the old brand ending, the old schedule and time slots, the old topics, the old four gates, and the old length rules) was archived on 2026-10-30 when the direction changed. Do not use it. This section is only a record. Do not make new episodes from it. The old three-direction rotation test is archived too.
 
-One honest limit: the four sensitivity gates below are written for Douyin. TikTok's own community rules are not a separate gate yet — check those before posting to TikTok. The pipeline steps, the scripts, and the stop line are the same for both.
+## How one episode is made (7 steps)
 
-## Pipeline (7 steps)
+Each episode follows seven steps, in order:
 
-1. **Pick**: by heat, fit, and how interesting it is. Direction: positive and genuinely fun (heartwarming, clever, warm, fun twist). Never pick dark, freak-show, gross, depressing, or controversial material.
-2. **Download**: several routes as backup, never get stuck on one. Different clients get different quality ladders; if one can't get HD, switch clients or switch clips. Only report back when every route is dead, and write down where each route got stuck.
-3. **Transcribe and translate**: when there are no official subtitles, transcribe the speech. Never use the smallest transcription model (small models drop lines). The number of transcribed segments must match the number of subtitle lines — every line the person in the video says needs a matching Chinese subtitle, none skipped; mark the parts you can't hear clearly, don't quietly skip them. Parts of the original wording that are a problem (sensitive words, swearing, engagement bait, platform-specific talk, wording that doesn't fit this platform) get rewritten into clean wording with the same meaning — meaning and rhythm kept, problem removed; log every rewrite (rough original → changed to what → why).
-4. **Burn in subtitles**: subtitles must stay clear of the app's bottom info area (avatar, account name, title and description, progress bar — about the bottom 22% of the screen). On a 1080×1920 frame, the subtitle bottom edge sits about 24% up from the bottom; other frame sizes scale by height at 24%. Acceptance must include this: pull frames with subtitles, overlay a mock bottom info area, and eyeball that nothing overlaps.
-5. **Voiceover (optional)**: clips with spoken lines get voiceover + subtitles (one voice for the whole account); pure music or mood clips get subtitles only, no voiceover (keeps the original feel). The voiceover text is the subtitle text, line by line; numbers, English, and other easy-to-misread bits get rewritten as Chinese characters first, then generated, then checked by transcribing back. In the mix, the original sound ducks automatically under the voiceover; finished loudness about -15 LUFS; voiceover entry within 0.1 seconds of the subtitle start.
-6. **Cover and title**: see the two sections below.
-7. **Publish**: see the publish section below.
+1. **Pick the topic** (next person in checklist order, check for repeats).
+2. **Research** (keep facts, myths, and folk tales apart, note sources, invent nothing).
+3. **Write** (follow the script standard, self-check, then move on).
+4. **Voice and subtitles** (each part 10 seconds or less, subtitles follow the recorded voice).
+5. **Video script** (length follows the voice, state the era background and clothing).
+6. **Make the video** (follow the script, keep one style).
+7. **Join the full piece** (opening first, main part in the middle, ending last).
+
+## Script standard
+
+- One point in three to five parts: a hook plus a few lines that explain one point well. Do not cram in more.
+- Each part is 30–40 characters and 10 seconds or less. Total length follows the content. No fixed total length.
+- Tell a vivid story, not a plain list of events: hook, real detail, explanation, and clear links between parts.
+- Details come from research. Mark myths and folk tales as such. Never pass them off as fact. Mark legends per episode.
+
+## Length rules
+
+- Each part follows its voiceover and subtitles. Never shorter than the voiceover. Never longer by more than 0.5 seconds.
+- Each part is 10 seconds or less. The opening and ending follow the voiceover too. No fixed length.
+- "Each part is exactly 10 seconds" is an old rule. It is archived. Do not use it.
+
+## Era rule
+
+For each dynasty, the video script must state that era's background and clothing. A script without this must not go to generation.
+
+## Voiceover and style
+
+- **Voiceover**: one fixed Chinese male voice for the whole account. Use it for all history narration. (Fill in the voice name yourself. Do not put it in the public repo.)
+- **Style**: classical painting feel — ink brush strokes, rice-paper texture, restrained color, calm and solemn mood. Not photo-like. Not 3D.
+- **Frame check**: keep the lead in frame at the tail frames. Avoid the green halo seen in the sample's tail frame.
+- **Text from the model**: palace, tower, inner hall, and market scenes often get extra text from the model (plaques, hanging scrolls, round fans, titles, shop signs). Writing "no text" does not stop it. To redo, remove the text-bearing props and switch to open fields, farmland, forest, or empty streets.
+
+## Video batches
+
+- At most 6 clips per message, about 10 seconds each. If more are needed, make the next clips in the next message, in order, then join them in order.
+- Batches run in a queue, one after another. Do not split them across agents to get around the limit.
+- **Script first**: make video from the script. Do not make video first and add words later.
+- In each part, the picture, the subtitles, and the voice say the same thing. Subtitles match the voiceover words, or a short version of them.
+- **One look for the whole piece**: all batches share one visual guide. Later batches keep the first batch's style anchors. If the style drifts, remake it. Check frames batch by batch.
+
+## Fixed opening and ending lines
+
+- **Fixed opening line**: "Welcome to [your show name]. Today we tell the story of {person}."
+- **Fixed ending line**: "If you liked this story, tap like and follow [your show name]. Next time we tell the story of {next person}."
+- The history seal in the opening and ending is added in post. The model does not draw it.
 
 ## Cover
 
-- **A homemade titled cover comes first**: a cover you make yourself must carry title text (a big title + one subtitle line). Never use a bare video frame with no words. It only counts once you have actually uploaded it and confirmed in preview that it took effect — don't skip it just because the platform already auto-picked a smart cover.
-- Only fall back to a smart cover if upload fails, and the smart cover still needs title text or a strong match to the content — never a wordless pure frame. If even that fails, use the platform default and note it in the report.
-- Pick the brand outro by the original's orientation: vertical clips get the vertical outro, horizontal clips the horizontal one. Never stretch a horizontal clip into vertical or the other way around; keep the original frame all the way through. **Never join the outro with a straight concat**: the outro audio can fail to decode in a straight join and go silent at the end — join video + audio on separate tracks, then check the tail has sound (sound counts as passed).
+- Make the cover image with the model from the title. Add the title text later by editing. The model does not draw the text. This stops the model from making blurry or wrong text.
+- Size follows Douyin: vertical 1080×1440 (3:4), horizontal 1440×1080 (4:3).
+- Make the title text stand out: bigger size, backing or outline, clear from the picture. Put it in the empty space at the top. Not over a face. Not near the bottom (the app's info area covers the bottom).
+- Upload the horizontal cover on its own: the vertical and horizontal pictures differ, and their CDN links differ. Check both (CDN link plus a screenshot check).
 
 ## Title
 
-- Write and polish from the viral title formula bank: open suspense, numbers + result up front, contrast, direct emotion, immersive process + time promise.
-- **Hook rule: never spoil the ending in the title** (any wording that gives the result away first is banned). End suspense with a question ("Guess what happened?"); the payoff stays in the video. The cover subtitle matches the title's tone, also a suspense question, never a spoiler on the cover.
-- Red lines don't move: no made-up numbers, no empty emotion, no suspense that never pays off.
-- Every post's topics must include the account-name topic (posted together with the content topics).
+- The current rules have no viral title formula bank and no "never spoil the ending in the title" rule. The old title section is removed.
+- Posts no longer have to carry an account-name topic. Pick topics from the episode's content.
+- For the fixed opening and ending lines, see the section above.
 
-## Watermark
+## Old sensitivity gates (archived)
 
-- The channel's own burned-in logo doesn't need removing. Other platforms' watermarks are still avoided. If the outro has its own promo card (subscribe, past videos), it can be cropped, with the seconds logged.
+The old four gates (topic filter, full-video frame check, subtitle scan in both languages, title and cover final review) were archived when the direction changed. Do not use them. The fact guard for new episodes is step 2 of the seven steps: keep facts, myths, and folk tales apart, note sources, and invent nothing.
 
-## Four sensitivity gates (in order; any hit drops the whole clip — no deleting words, no blurring, no cutting around it)
-
-1. **Topic filter**: check the category first. Green-light (pickable) = natural science, everyday animals, food making, handmade repair, pure sports moments, pure instrumental music. Red-light (never pick) = political news, foreign elections and political figures, social protests and mass incidents, political talk shows, military and war, religion and ethnicity issues, historically sensitive topics, street interviews touching China, topics that use a group's traits as the joke. Green-light categories have their own veto points too — gates 2–4 still run in full. **Disgusting material is a straight veto**: excrement, secretions, vomit, and other gross substances are never picked — not even as nature science.
-2. **Full-video frame check**: watch the whole clip before deciding. Check for the violations that have no words: flags, slogan banners, maps and border drawing, protest crowds, uniforms and weapons, religious rituals, gore. A frame carrying another platform's watermark, logo, or account exposure counts as a violation under the diversion rules too.
-3. **Subtitle scan in both languages**: run both the English original subtitles and the Chinese draft through the wordlist. English political jokes or slang that only turn bad once translated into Chinese still count. Homophones, split characters, pinyin initials, full-width circled characters, and other variant forms count — and don't hide words with variants in your own subtitles either.
-4. **Title and cover final review**: title, cover text, and copy get one more full pass.
-
-**Judgment rule (shared by all four gates)**: politics and discrimination are judged by topic, not by stance — if the topic, the person, or the core joke falls inside a red-line topic, the whole clip is dropped, whether the original supports, opposes, or jokes about it neutrally. Discrimination covers 13 protected traits: gender, age, region, ethnicity, race, religious belief, nationality, physical condition, mental disability, victim experience, gender identity, economic status, education level. Promoting a stereotype is itself a violation — no slur required. Sensitive areas (medical, finance, legal, minors) are off-limits entirely.
+The scan script and wordlist template go with the old gates. See the scripts section.
 
 ## Publish
 
-- **AI declaration must be checked**: check the platform's AI content declaration on the publish page. Writing one line in the title is not a substitute for checking it. Never remove or edit the labels the platform adds.
-- **Scheduled publish 2-hour rule**: a scheduled publish can only pick a time more than 2 hours after the upload is submitted. Slot more than 2 hours past submission → schedule it. Under 2 hours → wait and post directly at the slot. Never change the time to force a schedule, and never post early. If the platform rejects the scheduled time or the option isn't there, don't switch to posting immediately — save a draft and report back.
-- **Stop line**: throttling, takedown, copyright complaint, or penalty points — any one of these means stop immediately and review. No posting through it to test.
-- **Zero automated interaction**: no auto likes, comments, DMs, or follows. Only reply to real comments.
+- **Entry rule**: always start at the Douyin main site. Use the entry inside the main site to reach publish and creator tools. Do not open the creator site URL directly. Only use the main-site login popup to scan a code when the main site shows you are logged out. Judge a dead login only by the main site.
+- **Flow**: main-site entry, upload, cover, copy and topics, check the AI declaration, preview and check once, publish, then re-check that it plays.
+- **AI declaration hard gate**: you must check "made by AI". If it cannot be checked, save a draft and report it. Never publish without it. Never use one line in the title in place of the check. Never remove or change the labels the platform adds.
+- **Upload limits from live tests**: 1 hour / 16 GB. A 6 minute 24 second upload went through with no length error. Quick check only works for videos under 5 minutes. A longer video cannot use quick check. That is not a publish block.
+- **Publish channel**: publish from one signed-in browser on a fixed egress. If the main channel fails, switch to a backup browser. Do not hop between egresses. If a hosted browser gets blocked at the upload entry (a 403 there has been seen in live tests), do not publish from it; browsing and profile edits still work.
+- **SMS check**: the get-code and confirm buttons are DIVs. Click them by real mouse position. If the code expires, get a new one. If the check pops up, stop at that step and wait for the user to send the code. Do not get around it. Do not retry it again and again.
+- The old 2-hour scheduling rule is not in the current rules. Remove it. Follow this section instead.
+- **Stop at once if any of these happen, and report it**: violation notice, health score cut, throttling or takedown, copyright complaint, repeated captcha, login problem or remote-location alert, or the platform acting on the AI label or music rights. After stopping, review first. Do not post again to test.
+- If a post performs poorly, hide it or set it private first. Do not delete it and repost it. Do not post low-quality filler to keep a streak.
+- **Pre-publish draft check (must pass, or do not publish)**: video length, title, description, cover CDN link plus screenshot, frame version vs 1080 version, AI declaration, publish settings. If any item does not match this episode's final copy, stop. Find which draft and which item is wrong, then restart with a clean flow.
 
-## Copyright stance (risks stated, your call)
+## Schedule and repeat guard
 
-This module sets no copyright-blocking gate by default — but that is one user's own stance, not a recommendation. Whether an as-is repost + subtitles counts as a derivative work is the platform's call, not ours. To play it safe, only post content you own or have licensed. The filters only handle sensitive content, not copyright — think this through before you use it.
+- **One post a day**. Start making it at 00:30. When done, upload it and set it to go out at 08:00. (Times are recommended defaults. Change them to your own schedule.)
+- If making runs past 06:00 and cannot meet 08:00, or the platform turns down the time, publish at once and report why. Never publish a draft that was not checked. Never rush to meet 08:00.
+- **Before making, check for repeats**: look at the checklist, the publish log, and the last episode's files (does a finished piece exist, when was it last changed). Make sure the next episode is truly unpublished. If it is published, skip to the one after. If it is unpublished but a finished piece already exists (another task is making it, or it waits to publish), do not remake it. Make the episode after it instead, hold it back, and publish it only after the earlier one is out and logged (at least 30 minutes later). Only make the earlier episode if it truly has no file and no log. Never publish two episodes on the same person. Never publish out of order.
+- **Draft the next copy ahead**: after this episode is out, draft the next episode's copy (research plus writing, per the script standard, self-checked, saved as a draft in the next episode's file for the next run to use or rewrite).
+- **No background image**: do not make one, do not upload one.
+- **Leave the browser as it is**: close only your own tabs, keep at least 1 blank tab, do not touch other tabs, do not stop the service, do not touch the config folder. Before publishing, check that the browser is free. If another task is using it, wait, or use the backup browser. Do not force-close other tabs.
 
-## Cost advice
+## Content order
 
-Free routes first: if any step costs money, stop, look for a free replacement, and if there is none, skip it for now. Never pay first and report later for the sake of one video.
+- Start from the Shang dynasty, in dynasty order, one person per episode. Finish one dynasty before the next. Inside a dynasty, go in time order, starting with the founding ruler.
+- Figures from parallel regimes in the Song section are done one by one, one person per episode, in time order, and stay inside the Song section (after the Southern Song, before the Yuan). Do not mix them in time order with Song figures.
+- Mark legends per episode. Keep facts and legends apart.
+- The series ends at the end of the Qing dynasty (follow the checklist's end rule; figures after the end are not made).
+
+## Review check and daily report data
+
+- **Review check**: when a post shows "under review", write the view and the count state apart, in three parts: author view (can the author see it), stranger view (can a stranger see it), and count state (are the counts out yet). A "-" count does not mean it is hidden. It only means the count is not out yet. Never use it to claim the post is hidden.
+- After review passes, re-check three things: when the counts came out, when strangers could see it, and who confirmed it. Only when all three are on file is the episode closed.
+- **Data rules**: numbers come only from the creator center pages and that day's run notes. Copy them as they are. Do not work them out. If one metric shows two different values in two places, write both down with their source pages. Do not blend them. If a value cannot be found, leave it out. Never invent a number, reuse an old one, or fill in 0. Use Markdown tables for grouped data.
+- **Home card metrics are 9 fixed keys, in this order**: followers / posts posted today / plays7d plays in the last 7 days / finish7d finish rate in the last 7 days (%) / avgwatch7d mean watch time in the last 7 days (seconds) / interact7d interaction rate in the last 7 days (%) / netfans7d net new followers in the last 7 days / likes likes today / comments comments today. Window values are rolling snapshots, not sums. Posts, likes, and comments sum by day.
+- For locked detail items, note the bar: fan portrait 300 followers, single-video retention plays over 200, audience hot words 1000 followers.
+- **Daily report**: keep it local by default — one local record a day with the latest creator center data. Wire up a panel yourself only if you want one. On success send no chat message. Report only failures.
+- The recommendation system weighs many goals at once. No official traffic-pool numbers or metric weights exist. Do not trust any exact numbers.
+
+## Copyright
+
+This module does not say "no copyright gate by default". A copyright complaint is a stop-at-once condition (see the publish section). If one comes in, stop and review. Do not post again to test. The safe path is to post only content you own or have licensed.
+
+## Cost rule
+
+If any step costs money, stop. Find a free way first. If there is none, report it. Never pay first and tell later. Never top up or renew without asking.
 
 ## Runnable code (`scripts/`)
 
-Only needs Python 3 standard library + ffmpeg (the download step also needs yt-dlp). Get these steps working before talking about full-auto.
+Only the subtitle burn-in script still runs for new episodes. The rest are archived with the old direction — see the notes below.
 
 ```bash
-# 1. Download a candidate clip — pass a Douyin or TikTok video URL, whichever outlet you picked (if yt-dlp is missing it tells you how to install it, no silent failure); the script prints the outlet it guessed from the URL first — confirm it before continuing
-bash scripts/fetch_video.sh <video URL> [save directory] [max height, default 1080]
-
-# 2. Sensitivity scan: copy the wordlist template first, fill in your own words, then scan. Scan before burning: a hit drops the whole clip, don't burn first
-cp sensitive-words.template.txt sensitive-words.txt   # fill in words; this file is in .gitignore, committing won't carry it
-python3 scripts/scan_subtitles.py --srt subtitles.srt --wordlist sensitive-words.txt
-# Exit codes: 0 no hit, 1 hit (a hit drops the whole clip), 2 wrong usage or file problem
-
-# 3. Burn in subtitles: bottom edge 24% up from the bottom (1080×1920 = 460px, see pipeline step 4)
+# Burn in subtitles: bottom edge 24% up from the bottom (1080×1920 = 460px)
+# NOTE: 24% / 460px is a value from the old module's tests. The current rules
+# do not state this number. Check it with a live test before use.
 python3 scripts/burn_subtitles.py --video original.mp4 --srt subtitles.srt --out finished.mp4
-
-# 4. Brand outro: join on separate tracks (no straight concat, see the cover section)
-python3 scripts/append_outro.py --main main.mp4 --outro outro.mp4 --out finished.mp4
 ```
 
-Test record (2026-10-25): subtitle burn-in with 2 lines, bottom edge 460px; outro 640×360 normalized to 1080×1920, 3s + 1s = 4.04s; sensitivity scan correct on hit, no-hit, and empty wordlist; the download wrapper on this machine correctly reported that yt-dlp was not installed (no live download tested — install yt-dlp first).
+Archived scripts — old direction only, do not use for new episodes:
 
-Not yet code, still needs a person or another tool: speech transcription, voiceover synthesis, cover generation, final publish (through the matching outlet's creator center — Douyin or TikTok). The wordlist content is not in the repo — the template only shows the format; the wordlist is yours.
+- `scripts/fetch_video.sh` — download wrapper for other people's videos. Archived.
+- `scripts/scan_subtitles.py` — subtitle scan for the old four gates. Archived.
+- `scripts/append_outro.py` — brand outro join. Archived. New episodes join opening, main part, and ending with no brand outro.
+- `sensitive-words.template.txt` — wordlist format template for the old gates. Archived. The wordlist content was never in the repo.
+
+Test record (2026-10-25, old direction): subtitle burn-in with 2 lines, bottom edge 460px; outro 640×360 normalized to 1080×1920, 3s + 1s = 4.04s; sensitivity scan correct on hit, no-hit, and empty wordlist; the download wrapper correctly reported that yt-dlp was not installed. This record is for the old direction only. Add a new test record after the new flow runs.
+
+Not yet code, still needs a person or another tool: speech transcription, voiceover synthesis, cover generation, final publish (through the Douyin creator center in the browser).

@@ -4,7 +4,7 @@
 
 ## Does it cost money?
 
-The tool chain costs nothing: GSAP, ffmpeg, Playwright, and free voiceover are all free. Whether the agent platform itself costs money depends on which one you use and what plan — that bill is not in this repo. There is one more cost, in time: web-page videos are captured frame by frame, so rendering one video takes quite a few minutes of waiting.
+The tool chain costs nothing: ffmpeg and free voiceover are free, and the legacy web-page pipeline's libraries are free too. Whether the agent platform itself costs money depends on which one you use and what plan — that bill is not in this repo. There is one more cost, in time: clips generate in batches and each batch gets watched through, so one video takes a while.
 
 ## Can I use it without knowing code?
 
@@ -18,9 +18,9 @@ Nobody can promise it won't. The platform governs AI hosting explicitly, and ful
 
 All three are cloud agents. The differences are approval rules and whether you can use them. For full-auto that already works, pick Muse — an account already posts daily with it. With ChatGPT Pro or Business Premium in hand, Dots is worth trying: capability matches Muse, but we haven't tested it, so set publishing to ask-for-approval in its rules first. Grok Bot is still in beta, only open to some SuperGrok Heavy users, and by default it stops before publishing and waits for approval — also untested by us. The full table is in `capability-matrix.md`.
 
-## Why make videos as web pages?
+## Why generate the picture clip by clip?
 
-Because agents write HTML most fluently. Layout goes in CSS, animation in GSAP, components pile up in `motion-lib/` for reuse, and changing one line of copy doesn't mean re-cutting the whole video. The cost is rendering by frame-by-frame screenshots, which is slow. To go faster you would need a different tool chain, and this workflow doesn't provide one.
+Because the picture then follows the script segment by segment: one prompt per segment (at most 30 seconds, target length stated every time), batches of at most 6 good clips, each batch watched through before the next. A wrong scene means remaking one clip, not re-cutting the whole video. The old web-page route — HTML layout, GSAP animation, frame-by-frame screenshots — is still in the repo as a legacy fallback.
 
 ## Can I switch categories and stop doing tech?
 
@@ -33,3 +33,7 @@ No. Frequency lives in config — three posts a week works too. The daily-post t
 ## What if publishing fails, or topics won't turn blue?
 
 Stop first. Don't force it. Topics not turning blue is a publishing gate — deleting topics and publishing bare is not allowed. Save the ready-to-post pack, re-enter the creator platform from the main site by the checklist, and try again, at most twice. If it still fails, publish by hand in the app — nothing in the ready-to-post pack goes missing. For how to write the error into a report, see the four elements in `orchestration/orchestrator.md`.
+
+## Can it post to LinkedIn or Reddit?
+
+Yes, with limits. [LinkedIn](../platforms/linkedin/) is draft-only by default: the platform's rules ban bots acting for you, so the module warms the account in stages, drafts posts, and leaves publishing, invites, and DMs to you. [Reddit](../platforms/reddit/) is comments-first warming: no posts in week 1, at most 2–3 comments per round, self-promotion capped at 10% of all past activity, and a stop-at-once rule on any rate-limit notice. Neither module auto-posts.

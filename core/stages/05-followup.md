@@ -46,7 +46,7 @@ Never close with vague words like "broken", "failed", or "doesn't work". Vague e
 
 ## How to write the ledger
 
-After publishing, add one line to the ledger (`paths.ledger_file`) carrying at least: date, category, title, link, actual publish time, notes. Notes must state: source summary, topic tags blue count / planned count, AI declaration picked or not, first comment posted or not, and problems still unsolved. The actual publish time must be exact — follow-up window math depends on it.
+After publishing, add one line to the ledger (`paths.ledger_file`) carrying at least: date, category, title, link, actual publish time, notes. Notes must state, in this order: carrier phrase | scheduled time (read) / actual online time | source summary | topic tags blue count / planned count | AI declaration picked or not | first comment posted or not | problems still unsolved. The actual publish time must be exact — follow-up window math depends on it.
 
 When the ledger, run log, and post list disagree, check the post list first as the outside fact, then fix the records. Never use an old record to cover over the real publish state.
 
@@ -56,11 +56,24 @@ The stretch right after posting matters most — follow-up only watches the post
 
 For a make-up or delayed post, don't pretend a fixed clock time already covered the whole window. Write clearly in the interaction state which stretch this round actually covered, and let a make-up run or the main session cover the missing stretch separately.
 
-### Save effort: red dots first
+### Read the notifications when there's a red dot
 
 - First look at the page's notification icons (likes, saves, comments, follows) and the DM icon — any red dots? No red dots means this round ends right there, without opening any list.
+- When the bell or the DM icon shows a red dot or a badge, open the notification list this round and read every unread item in each group — comments and mentions, likes and saves, new followers, system notices. Do not read only the group with the badge and stop. New comments and mentions follow the auto-reply rules; likes, saves, and new followers are look-only, just logged; system notices (platform messages, events, violation alerts) get copied word for word into the interaction state, and anything actionable goes to the owner at once.
 - Whether the target post has new comments: only compare its comment count on the home page or post list against the last round. Unchanged means don't open the comments. Changed, or a comment red dot, means open and handle.
 - Only handle the newest unhandled items, by time. Never re-read, never re-reply to anything already seen. Right after handling each item, update the interaction state file at once: post link, commenter, time, original summary, reply text. When no stable item ID is available, use those four as the dedup key.
+
+### Handle everything, then summarize
+
+Items in the notifications that need handling get handled fully automatically — no asking the owner item by item. Each round ends with one summary: how many were handled, roughly what they were, and the items waiting on the owner. DMs touching money, contact info, partnership quotes, or account safety still don't get auto-handled — they go in the summary for the owner to decide, never answered on their own. A round with no new activity stays silent — no empty summaries.
+
+### Interaction state: one section per episode
+
+The interaction state file carries one section per episode. A new section is always appended at the end of the file, and rounds append inside their episode's section — never a new section per round. The section title is the state snapshot from when the section was created (first comment pending / posted, and the like); when the state changes, the title stays as it is — the body text is the authority.
+
+### Comments set the next episode
+
+Answers to each episode's closing checkable question ("which one next", "which step would you check first") go into the interaction state and roll up into the next day's topic candidates — the topic stage reads the reader-requested topics in the interaction state, and compliant, qualified ones go first. Replying to the question itself follows the auto-reply rules — no bait wording.
 
 ### When a direct link won't open
 
@@ -85,4 +98,4 @@ Likes, saves, and new follows are look-only, never auto-followed-back. These cha
 
 ### When to report at all
 
-Only when comments or DMs were actually answered, or when DMs needing the owner exist, does one line go out: how many answered and roughly what, or the categories of DMs waiting. No new activity, or only likes, saves, and follows changing, means ending in silence — no empty reports.
+A round that answered comments or DMs, or found DMs needing the owner, ends with one summary line: how many answered and roughly what, or the categories of DMs waiting. No new activity, or only likes, saves, and follows changing, means ending in silence — no empty reports.

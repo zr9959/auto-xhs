@@ -2,6 +2,9 @@
 """Burn SRT subtitles into a video, with the subtitle bottom edge 24% up from the bottom
 (Douyin bottom info area safe distance).
 
+NOTE: the 24% default (460px on 1080x1920) is a value from the old module's tests.
+The current rules do not state this number. Check it with a live test before use.
+
 Usage:
     python3 burn_subtitles.py --video original.mp4 --srt subtitles.srt --out finished.mp4
     python3 burn_subtitles.py --video original.mp4 --srt subtitles.srt --out finished.mp4 \\

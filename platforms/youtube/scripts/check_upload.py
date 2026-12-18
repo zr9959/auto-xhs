@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Pre-upload check for YouTube: title, thumbnail, description, tags, and video, item by item.
+"""Pre-upload check for YouTube: title, thumbnail, description, tags, video, captions, and chapters.
 
 Usage:
-    python3 check_upload.py --dir <package directory>
+    python3 check_upload.py --dir <package directory> [--shorts]
 
 The package directory holds:
     title.txt        title (one line)
@@ -10,21 +10,37 @@ The package directory holds:
     thumbnail.jpg    thumbnail (jpg or png)
     video.mp4        finished video
     tags.txt         tags (optional, one per line)
+    captions.srt     captions (srt or vtt; at least one is expected)
 
 Checks (FAIL = hard rule, WARN = heads-up):
   FAIL  title missing or over 100 chars (platform cap)
-  WARN  title over 70 chars (display truncates)
-  FAIL  thumbnail missing or not 1280×720
+  WARN  long-video title over 55 chars; with --shorts, title over 40 chars
+  FAIL  thumbnail missing, or not 1280x720, 2560x1440, or 3840x2160
+  WARN  thumbnail file over 5 MB (compress it)
   FAIL  video missing or undecodable
+  FAIL  video at 720p (1280x720 or 720x1280) — ship in 1080p
+  PASS  video at 1920x1080 (landscape) or 1080x1920 (Shorts)
+  WARN  video at any other resolution
+  WARN  with --shorts, video over 60 seconds (copyright claims can block it)
+  FAIL  with --shorts, video over 180 seconds (not a Short)
+  INFO  long video under 8 minutes (no mid-roll ads; not an error)
   WARN  description missing
+  WARN  description contains ">" (can be rejected as invalidDescription)
+  WARN  no captions.srt or captions.vtt in the package
+  WARN  captions file present but empty or unparseable
   FAIL  first chapter line not starting at 0:00 (when chapters exist)
+  WARN  fewer than 3 chapters
+  WARN  any two chapters less than 10 seconds apart
+  WARN  no chapters in the description (long videos only; skipped with --shorts)
   WARN  tags over 500 chars total (platform cap)
-  WARN  no chapters in the description (recommended for long videos)
+
+Known API gotchas are listed in README.md, in the "API first" section.
 
 Only needs ffprobe. Exit code: 1 if any FAIL, else 0.
 """
 
 import argparse
+import os
 import re
 import subprocess
 import sys
@@ -55,9 +71,40 @@ def thumb_size(path):
     return int(w), int(h)
 
 
+def parse_video_size(probe_out):
+    width = height = None
+    for ln in probe_out.splitlines():
+        if ln.startswith("width="):
+            width = int(ln.split("=")[1])
+        elif ln.startswith("height="):
+            height = int(ln.split("=")[1])
+    if width and height:
+        return width, height
+    return None
+
+
+def chapter_seconds(ts):
+    parts = [int(p) for p in ts.split(":")]
+    if len(parts) == 2:
+        return parts[0] * 60 + parts[1]
+    return parts[0] * 3600 + parts[1] * 60 + parts[2]
+
+
+def captions_ok(path):
+    text = path.read_text(encoding="utf-8", errors="replace").strip()
+    if not text:
+        return False
+    if path.suffix.lower() == ".srt":
+        return bool(re.search(r"\d\d:\d\d:\d\d,\d\d\d\s+-->\s+\d\d:\d\d:\d\d,\d\d\d", text))
+    return bool(re.search(r"\d\d:\d\d:\d\d\.\d+\s+-->\s+\d\d:\d\d:\d\d\.\d+", text)) or "WEBVTT" in text
+
+
 def main():
     ap = argparse.ArgumentParser(description="Pre-upload check for YouTube")
     ap.add_argument("--dir", required=True)
+    ap.add_argument("--shorts", action="store_true",
+                    help="check as a Short: title over 40 chars warns, "
+                         "over 60 seconds warns, over 180 seconds fails")
     args = ap.parse_args()
     d = Path(args.dir)
     if not d.is_dir():
@@ -74,8 +121,10 @@ def main():
             report(results, "FAIL", "Title", "title.txt is empty")
         elif len(title) > 100:
             report(results, "FAIL", "Title", f"{len(title)} chars — over the platform cap of 100 chars")
-        elif len(title) > 70:
-            report(results, "WARN", "Title", f"{len(title)} chars — display truncates; under 70 chars is better")
+        elif args.shorts and len(title) > 40:
+            report(results, "WARN", "Title", f"{len(title)} chars — Shorts titles stay under 40 chars; the feed shows one line")
+        elif not args.shorts and len(title) > 55:
+            report(results, "WARN", "Title", f"{len(title)} chars — long-video titles stay under 55 chars")
         else:
             report(results, "PASS", "Title", f"{len(title)} chars")
 
@@ -84,12 +133,14 @@ def main():
         report(results, "FAIL", "Thumbnail", "No thumbnail.jpg/png")
     else:
         size = thumb_size(thumbs[0])
-        if size == (1280, 720):
-            report(results, "PASS", "Thumbnail", f"{thumbs[0].name} 1280×720")
+        if size in ((1280, 720), (2560, 1440), (3840, 2160)):
+            report(results, "PASS", "Thumbnail", f"{thumbs[0].name} {size[0]}x{size[1]}")
         elif size is None:
             report(results, "FAIL", "Thumbnail", f"{thumbs[0].name} size unreadable")
         else:
-            report(results, "FAIL", "Thumbnail", f"{thumbs[0].name} is {size[0]}×{size[1]} — standard is 1280×720")
+            report(results, "FAIL", "Thumbnail", f"{thumbs[0].name} is {size[0]}x{size[1]} — use 1280x720, 2560x1440, or 3840x2160")
+        if os.path.getsize(thumbs[0]) > 5 * 1024 * 1024:
+            report(results, "WARN", "Thumbnail", f"{thumbs[0].name} is over 5 MB — compress it")
 
     videos = sorted(d.glob("video.*"))
     if not videos:
@@ -98,25 +149,65 @@ def main():
         ok, out = ffprobe_ok(videos[0])
         if ok:
             dur = ""
+            duration = None
             for ln in out.splitlines():
                 if ln.startswith("duration="):
-                    dur = f", duration {float(ln.split('=')[1]):.1f}s"
-            report(results, "PASS", "Video", f"{videos[0].name} decodes{dur}")
+                    duration = float(ln.split("=")[1])
+                    dur = f", duration {duration:.1f}s"
+            vsize = parse_video_size(out)
+            if vsize in ((1920, 1080), (1080, 1920)):
+                report(results, "PASS", "Video", f"{videos[0].name} {vsize[0]}x{vsize[1]}{dur}")
+            elif vsize in ((1280, 720), (720, 1280)):
+                report(results, "FAIL", "Video", f"{videos[0].name} is {vsize[0]}x{vsize[1]} (720p) — ship in 1080p")
+            elif vsize:
+                report(results, "WARN", "Video", f"{videos[0].name} is {vsize[0]}x{vsize[1]} — ship 1920x1080 landscape or 1080x1920 for Shorts")
+            else:
+                report(results, "PASS", "Video", f"{videos[0].name} decodes{dur}")
+            if duration is not None:
+                if args.shorts and duration > 180:
+                    report(results, "FAIL", "Duration",
+                           f"{duration:.1f}s — over 180s is not a Short")
+                elif args.shorts and duration > 60:
+                    report(results, "WARN", "Duration",
+                           f"{duration:.1f}s — a Short over 60s with a live copyright "
+                           "claim can be blocked worldwide; check Content ID first")
+                elif not args.shorts and duration < 8 * 60:
+                    report(results, "INFO", "Duration",
+                           f"{duration:.1f}s — under 8 minutes, so no mid-roll ads; "
+                           "not an error")
         else:
             report(results, "FAIL", "Video", f"{videos[0].name} failed to decode")
+
+    caps = sorted(d.glob("captions.srt")) + sorted(d.glob("captions.vtt"))
+    if not caps:
+        report(results, "WARN", "Captions", "No captions.srt or captions.vtt in the package")
+    elif captions_ok(caps[0]):
+        report(results, "PASS", "Captions", f"{caps[0].name} parses and is not empty")
+    else:
+        report(results, "WARN", "Captions", f"{caps[0].name} is empty or unparseable")
 
     desc_p = d / "description.txt"
     if not desc_p.is_file():
         report(results, "WARN", "Description", "No description.txt")
     else:
         desc = desc_p.read_text(encoding="utf-8")
+        if ">" in desc:
+            report(results, "WARN", "Description",
+                   'contains ">" — can be rejected as invalidDescription; use → instead')
         chapters = re.findall(r"^(\d+:\d\d(?::\d\d)?)\s+.+", desc, re.M)
         if chapters:
             if chapters[0] in ("0:00", "00:00", "0:00:00"):
                 report(results, "PASS", "Chapters", f"{len(chapters)} chapter{'s' if len(chapters) != 1 else ''}, first line starts at 0:00")
             else:
                 report(results, "FAIL", "Chapters", f"First line is {chapters[0]} — chapters must start at 0:00")
-        else:
+            if len(chapters) < 3:
+                report(results, "WARN", "Chapters", f"Only {len(chapters)} chapter{'s' if len(chapters) != 1 else ''} — use at least 3")
+            seconds = [chapter_seconds(t) for t in chapters]
+            for a, b in zip(seconds, seconds[1:]):
+                if b - a < 10:
+                    report(results, "WARN", "Chapters", f"Chapters {a}s and {b}s are less than 10 seconds apart — each chapter needs at least 10 seconds")
+                    break
+        elif not args.shorts:
             report(results, "WARN", "Chapters", "No chapters in the description — long videos should carry timestamp chapters")
 
     tags_p = d / "tags.txt"

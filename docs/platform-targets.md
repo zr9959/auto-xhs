@@ -5,7 +5,7 @@
 First, keep two dimensions apart — don't mix them:
 
 - `adapters/` covers **which AI assistant does the work**: Muse, Dots, Grok Bot. The difference is who presses the buttons.
-- This file covers **which content platform it publishes to**: right now, only Xiaohongshu. The difference is where it goes and which rules of that platform apply.
+- This file covers **which content platform it publishes to**: right now, Xiaohongshu plus the modules in `platforms/`. The difference is where it goes and which rules of that platform apply.
 
 The two dimensions combine freely: one assistant can publish to different platforms, and one platform can take different assistants. What connects them is still file conventions, explained below.
 
@@ -46,17 +46,22 @@ With all five ready, add one line for the platform in this file's platform list,
 | Platform | Status | Where it is explained |
 |---|---|---|
 | Xiaohongshu | In use | Publish rules in `core/stages/04-publish.md`, ready-to-post checklist in `orchestration/publish-checklist.template.md` |
-| Douyin / TikTok | In use | `platforms/douyin/` (guide + runnable scripts) |
+| Douyin | In use | `platforms/douyin/` (guide + runnable scripts) |
+| X | In use | `platforms/x/` (guide + check script) |
+| YouTube | In use | `platforms/youtube/` (playbook + check script) |
+| WeChat Official Accounts | In use | `platforms/wechat-mp/` (guide + draft scripts) |
+| LinkedIn | In use | `platforms/linkedin/` (guide + check script; draft-only, the platform bans acting for you) |
+| Reddit | In use | `platforms/reddit/` (guide + check script; comments-first warming, no auto-posting) |
 
-## Douyin / TikTok (in use — see the module)
+## Douyin (in use — see the module)
 
-State this clearly first: **the Douyin / TikTok module is built now — see `platforms/douyin/` (guide + runnable scripts: download, subtitle burn-in, outro join, sensitivity scan).** What follows is how the same material gets reused. The five things above now live in the module itself, kept here so a new port can follow the same shape. For TikTok: same pipeline, pick the outlet first (see the module); the sensitivity gates in the module are written for Douyin.
+State this clearly first: **the Douyin module is built now — see `platforms/douyin/` (guide + runnable scripts: original history storytelling, one person per episode, in dynasty order).** What follows is how the same material gets reused. The five things above now live in the module itself, kept here so a new port can follow the same shape. TikTok is not in the current rules — the module is Douyin only, and the old download, outro-join, and sensitivity-scan scripts are archived, not for new episodes.
 
 Roughly how the same material gets reused:
 
 - The master video is vertical high-definition, and Douyin also pushes vertical 1080×1920 first — the same vertical material fits it directly as the source, no need to remake the video. Horizontal 1920×1080 also publishes on Douyin, but in the feed it gets black bars top and bottom and takes up less screen — unless the content is screen recording or tutorials, don't use horizontal.
 - Copy must change to Douyin's habits: title, topics, and first-comment practices all differ from Xiaohongshu's — and that is exactly what item 4 of the five things must spell out.
-- The five things above now live in the module: Douyin's login method (browser creator center), publish step checklist, platform rules and red lines (four sensitivity gates), copy differences, and runnable scripts. TikTok's own community rules are not a separate gate yet.
+- The five things above now live in the module: Douyin's login method (browser creator center), publish step checklist, platform rules and red lines (the fact guard lives in the writing steps; the old four sensitivity gates are archived), copy differences, and runnable scripts.
 
 One more thing when adding it: this library only takes the route of operating like a person inside a browser, never any unofficial interface. If some Douyin step can only be done through an unofficial interface, write honestly in the platform guide: "this step can't be done — semi-auto only". Don't route around it.
 

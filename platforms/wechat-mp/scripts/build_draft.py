@@ -8,6 +8,7 @@ Usage:
 
 Markdown to HTML covers only the common cases: # → h2, ## → h3, ### → h4,
 - lists → ul/li, **bold** → strong, paragraphs → p. Adjust complex layouts in the web backend.
+A summary (--digest) over 100 characters fails fast (see 45004 in the module README's error code list).
 The output JSON is the articles array level the draft-box API takes (see the module README).
 Real API calls use mp_api.py in the same directory; this script touches no network and no credentials.
 """
@@ -68,6 +69,10 @@ def main():
     ap.add_argument("--cover-media-id", default="")
     ap.add_argument("--out", required=True)
     args = ap.parse_args()
+    if len(args.digest) > 100:
+        print(f"Summary too long: {len(args.digest)} characters (limit 100) — "
+              "cut the summary short and try again (see 45004 in the module README)", file=sys.stderr)
+        return 2
     md_path = Path(args.md)
     if not md_path.is_file():
         print(f"Draft not found: {md_path}", file=sys.stderr)

@@ -26,9 +26,9 @@ This layer is the gate. Without passing acceptance, the flow is not allowed to m
 
 Where: `pipeline/` and `motion-lib/`.
 
-What it covers: turning a script into a video. The method is web-page video making: each part of the script becomes a web page. HTML and CSS handle layout, GSAP handles animation, and the animation components all live in `motion-lib/`. Then a browser holds the animation timeline still, screenshot by screenshot, and in the end ffmpeg joins the frames and the voiceover into the finished video.
+What it covers: turning a script into a video. The method is model-direct clips: the script is cut at content turns into segments of at most 30 seconds, each segment gets one prompt, and every generation states its target length. Clips are generated in batches of at most 6 good clips, each batch watched through before the next starts, and in the end ffmpeg joins the clips and the voiceover into the finished video. The old web-page pipeline (HTML and CSS layout, GSAP animation, frame-by-frame screenshots, components in `motion-lib/`) stays as a legacy fallback.
 
-Why not the video-editor route: web layout is easy to change, animation can be reused, and an agent writes HTML more reliably than it operates editing software. The cost is speed: screenshots come one frame at a time, and one video takes a good while to capture. That cost is written in the video-making guide.
+Why not the video-editor route: the picture follows the script segment by segment, so a wrong scene means remaking one clip, not re-editing a whole video. The cost is generation time and a watch-through per batch. That cost is written in the video-making guide.
 
 This layer has nothing to do with platforms. In any agent's hands, it is the same scripts running on the local machine.
 

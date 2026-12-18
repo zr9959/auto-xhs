@@ -10,6 +10,20 @@ Xiaohongshu has issued governance notices aimed at exactly this kind of thing: h
 
 So this workflow's default recommendation is semi-auto: prepare the content, a person looks at it, a person presses publish. That full-auto runs does not mean the platform accepts it. Before running full-auto, think hard about whether the account is one you can afford to lose.
 
+## Other platforms have their own bans — read them too
+
+- **LinkedIn** bans bots and unauthorised automation in its user agreement
+  (§8.2): no bot access, no auto contacts, messages, posts, comments, likes,
+  or shares, no scraping, no shared logins or copied cookies, no getting
+  around access controls or use caps. Breaking it can mean limits, suspension,
+  or the account being ended. The LinkedIn module therefore ships with acting
+  for you off, and draft-only is the default.
+- **Reddit** bans spam, vote and karma manipulation, and getting around bans,
+  and each sub adds its own rules. New accounts trip the filters long before
+  they break a written rule, so the Reddit module adds community-wisdom caps
+  (comments first, daily caps, 10% self-promo cap) on top — those caps are
+  not Reddit policy and are not a free pass.
+
 ## The AI declaration must be picked
 
 At publish time, the content declaration must pick the "post contains AI-generated content" category. This is a required step for every post, written into the publish checklist. Skipping it is not just an unfinished step — if the platform finds AI content unmarked, the consequences are yours to carry.

@@ -7,11 +7,26 @@
 ## Settled elements (same every episode, no drifting)
 
 - **Drawing method**: layered paper-cut / paper collage illustration — semi-3D paper layers stacked, soft shadows between layers, edges with a paper-cut feel. No flat vector, no realistic photo style, no 3D render style as the main visual.
-- **Color board**: cream paper base (around #f2e9d8) + deep teal + burnt orange + near-black text; warnings and danger accents in dark red. Cover, main video, and title card share it — no drifting episode by episode.
+- **People are always paper-craft**: every person is 2.5D layered paper-craft — paper people with paper edges and paper texture visible. No photorealistic people as the main visual.
+- **Color board**: cream paper base (around #f2e9d8) + burnt orange + sage green / grey-blue + near-black text; warnings and danger accents in dark red. Cover, main video, and title card share it — no drifting episode by episode.
 - **Texture: light only**: just a hint of paper fiber grain — invisible from far away, a little paper feel up close. No heavy texture: coarse grain, full-screen noise, exaggerated torn-paper fray, or aged stains are all banned. In practice, one low-opacity paper fiber texture layer sits uniformly over the composited picture (strength judged by "faintly visible" when a pulled frame is zoomed in); the layer materials themselves carry no heavy texture.
 - **Generation prompt fixed prefix** (carried word for word when generating backgrounds, people, and prop pictures — only the scene description after it changes):
   `layered paper-cut illustration, cream paper background, deep teal and burnt orange palette, soft drop shadows, torn paper edges, semi-3D papercraft style, clean composition`
   For vertical compositions, note portrait composition in the description. **Generated pictures carry no text** — all text goes on later through deterministic layout compositing.
+
+## Mixed form — paper-craft leads, the other two only when the content needs them
+
+- **Main: 2.5D layered paper-craft, about 60%.** Layered paper-craft made three-dimensional: paper-layer thickness, front-to-back depth, a 2.5D sense of space. Every element is paper-craft where it can be; people are always paper-craft.
+- **Support: precise motion graphics and science-calculation animation, about 25%.** Only when the content needs exact expression (numbers, ratios, steps, structures, calculation steps).
+- **Feature: 3D teardown and tiny worlds, about 15%.** Only when the content needs a teardown or a tiny world.
+
+60/25/15 is the lean of the whole video, not a quota per segment. A segment that needs no support or feature stays pure paper-craft — never force a motion-graphics screen or a teardown in. The video script states which layer each segment uses and why, and the acceptance sheet states the layer and the reason per segment. A motion-graphics or 3D segment with no reason goes back.
+
+## Scene content follows the topic
+
+1. Paper-craft is the one form: drawing method, color board, and surface texture stay the same every episode, never swapped. Scene content follows this episode's topic — overseas topics use the matching modern / overseas scenes, people, clothing, and settings; domestic topics use their matching scenes. Period-costume / mountain-gate scenes are only used when the topic itself is about ancient China or martial-arts themes.
+2. Inside paper-craft, match the concrete look: under the same paper-craft drawing method, the scene must draw what this episode's facts actually look like (office, phone, login screen, street scene, product-use setting) — never dress every topic in the same empty period-costume scene.
+3. Voiceover and picture stay on separate layers: the voiceover's metaphor system only handles how things are said, the picture's scene only handles the facts. The voiceover saying "mountain gate" does not mean the picture must draw a mountain gate — neither may boss the other around. Each episode's visual bible sets the story location for its topic first, then splits into segments.
 
 ## Splitting scenes into layers (every scene split, never one flat picture)
 
